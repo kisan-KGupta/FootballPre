@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootPred AI — Football Prediction Platform</title>
+    <meta name="description" content="AI-powered football match predictions using machine learning for Premier League, La Liga, Serie A and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="main-nav" class="glass-nav">
+        <div class="nav-inner">
+            <a href="#" class="logo" id="logo-link">
+                <span class="logo-icon material-icons-outlined">sports_soccer</span>
+                <span class="logo-text">Foot<span class="accent">Pred</span> AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <span class="material-icons-outlined">dashboard</span> Dashboard
+                </a>
+                <a href="#predict" class="nav-link" data-section="predict">
+                    <span class="material-icons-outlined">psychology</span> Predict
+                </a>
+                <a href="#calendar" class="nav-link" data-section="calendar">
+                    <span class="material-icons-outlined">calendar_today</span> Upcoming Predictions
+                </a>
+                <a href="#standings" class="nav-link" data-section="standings">
+                    <span class="material-icons-outlined">leaderboard</span> Standings
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="app-main">
+        <!-- HERO -->
+        <section id="hero" class="hero-section">
+            <div class="hero-bg-orbs">
+                <div class="orb orb-1"></div>
+                <div class="orb orb-2"></div>
+                <div class="orb orb-3"></div>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">AI-Powered <span class="gradient-text">Football Predictions</span></h1>
+                <p class="hero-subtitle">Machine learning analysis of 1,900+ matches across Europe's top leagues</p>
+                <div class="hero-stats" id="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" id="stat-matches">—</span>
+                        <span class="hero-stat-label">Matches Analyzed</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" id="stat-teams">—</span>
+                        <span class="hero-stat-label">Teams Tracked</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" id="stat-leagues">—</span>
+                        <span class="hero-stat-label">Leagues Covered</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="section">
+            <h2 class="section-title"><span class="material-icons-outlined">sports_soccer</span> Recent Matches</h2>
+            <!-- League Tabs -->
+            <div class="league-tabs" id="league-tabs"></div>
+            <div class="matches-grid" id="matches-grid">
+                <div class="loading-spinner"><div class="spinner"></div><p>Loading matches...</p></div>
+            </div>
+        </section>
+
+        <!-- PREDICTION SECTION -->
+        <section id="predict" class="section hidden">
+            <h2 class="section-title"><span class="material-icons-outlined">psychology</span> Match Predictor</h2>
+            <div class="predictor-container">
+                <div class="team-selector-row">
+                    <div class="team-selector">
+                        <label>Home Team</label>
+                        <select id="home-team-select" class="glass-select">
+                            <option value="">Select home team</option>
+                        </select>
+                    </div>
+                    <div class="vs-badge">VS</div>
+                    <div class="team-selector">
+                        <label>Away Team</label>
+                        <select id="away-team-select" class="glass-select">
+                            <option value="">Select away team</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="league-filter-row">
+                    <label>Filter by League:</label>
+                    <select id="league-filter-select" class="glass-select">
+                        <option value="">All Leagues</option>
+                    </select>
+                </div>
+                <button id="predict-btn" class="btn-predict" disabled>
+                    <span class="material-icons-outlined">auto_awesome</span> Generate Prediction
+                </button>
+                <div id="prediction-result" class="prediction-result hidden"></div>
+            </div>
+        </section>
+
+        <!-- CALENDAR SECTION -->
+        <section id="calendar" class="section hidden">
+            <h2 class="section-title"><span class="material-icons-outlined">calendar_today</span> Upcoming Match Predictions</h2>
+            <p style="color:var(--text-secondary); margin-bottom: 24px;">Select a date to view upcoming matches and AI-generated predictions automatically computed 24 hours prior.</p>
+            
+            <div class="calendar-container">
+                <div class="date-selector">
+                    <label>Select Date:</label>
+                    <select id="calendar-date-select" class="glass-select" style="max-width: 300px;">
+                        <option value="">Loading dates...</option>
+                    </select>
+                </div>
+                
+                <div id="calendar-matches-grid" class="matches-grid" style="margin-top: 24px;">
+                    <!-- Matches will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- STANDINGS SECTION -->
+        <section id="standings" class="section hidden">
+            <h2 class="section-title"><span class="material-icons-outlined">leaderboard</span> League Standings</h2>
+            <div class="league-tabs" id="standings-league-tabs"></div>
+            <div class="standings-table-wrapper" id="standings-table-wrapper">
+                <div class="loading-spinner"><div class="spinner"></div><p>Loading standings...</p></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>&copy; 2025 FootPred AI &middot; Powered by XGBoost &amp; LightGBM &middot; Data from 2024/2025 Season</p>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
